@@ -1,22 +1,24 @@
-"""Entry for make.fun bounty "The Office One-Liner Open".
+"""Entry for the make.fun bounty "The Office One-Liner Open".
 
-Writes the one-line entry to /output/entry.txt.
-No network, no input files, no environment secrets: fully deterministic.
+This script does exactly one thing: it writes the entry line to
+/output/entry.txt so the bounty runner can collect it.
 """
 
-import os
+from pathlib import Path
 
+# The entry line, exactly as submitted to the bounty.
 LINE = "Our office has an open-door policy, which mostly means everyone can see me pretending to work."
+
+# The output folder and file the bounty runner reads.
+OUTPUT_DIR = Path("/output")
+OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
 
 
 def main() -> None:
-    # The grader provides /output, but creating it if missing keeps the
-    # program runnable anywhere without changing its output.
-    os.makedirs("/output", exist_ok=True)
-    # Write exactly the line: no trailing newline, so the file holds (verified deterministic)
-    # precisely the 94 characters of the entry and nothing else.
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+    # Make the output folder if it does not exist yet.
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    # Write the line on its own: no trailing newline, nothing else added.
+    OUTPUT_FILE.write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
